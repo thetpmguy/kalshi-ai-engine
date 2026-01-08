@@ -76,17 +76,29 @@ Instead of just showing raw market prices, this system provides **AI-augmented p
 
 #### **AI/LLM Framework**
 - **LangChain** - Framework for building LLM applications
-  - Prompt templating and management
-  - Chain composition for complex workflows
-  - Integration with multiple LLM providers
+  - **Used throughout the application** via modular subpackages:
+    - **`langchain-openai`** - OpenAI integration
+      - `ChatOpenAI` class for LLM interactions
+      - Used in Market Mapper Agent and Reasoning Agent
+    - **`langchain-core`** - Core functionality
+      - `ChatPromptTemplate` for prompt management
+      - Used for structured prompt templating in all LLM agents
+    - **`langchain-community`** - Community tools and integrations
+      - `DuckDuckGoSearchRun` for web search in Research Agent
+  - **Key Features Used:**
+    - Prompt templating and management
+    - LLM abstraction layer
+    - Structured output handling
+    - Tool integration
 
-- **LangGraph** - Stateful multi-agent orchestration
+- **LangGraph** - Stateful multi-agent orchestration (built on LangChain)
   - **Why LangGraph?** Enables complex, stateful workflows with:
     - Conditional routing based on state
     - Error handling and retry logic
     - Visual workflow representation
     - Easy extensibility for new agents
     - State persistence across agent calls
+  - **Built on LangChain:** Uses LangChain's agent and chain concepts
 
 - **OpenAI GPT-4 Turbo** - Language model for reasoning and market mapping
   - High-quality reasoning capabilities
@@ -215,7 +227,9 @@ Instead of just showing raw market prices, this system provides **AI-augmented p
 4. Returns top matches with relevance scores
 
 **Technologies:**
-- LangChain ChatPromptTemplate for prompt management
+- **LangChain** (`langchain-openai`, `langchain-core`):
+  - `ChatOpenAI` for LLM interactions
+  - `ChatPromptTemplate` for prompt management and templating
 - OpenAI GPT-4 for semantic understanding
 - Market Data Aggregator for multi-source search
 
@@ -289,6 +303,8 @@ Instead of just showing raw market prices, this system provides **AI-augmented p
 4. Returns comprehensive evidence package
 
 **Technologies:**
+- **LangChain** (`langchain-community`):
+  - `DuckDuckGoSearchRun` tool for web search integration
 - DuckDuckGo Search for web search
 - Async parallel searches for speed
 - Targeted query building based on question type
@@ -324,7 +340,9 @@ Instead of just showing raw market prices, this system provides **AI-augmented p
 3. Returns structured JSON with explanation and analysis
 
 **Technologies:**
-- LangChain for prompt management
+- **LangChain** (`langchain-openai`, `langchain-core`):
+  - `ChatOpenAI` for LLM reasoning
+  - `ChatPromptTemplate` for structured prompt management
 - OpenAI GPT-4 for reasoning
 - JSON mode for structured outputs
 - Evidence citation requirements
@@ -374,10 +392,12 @@ Return to User
 ```
 
 **Technologies:**
-- LangGraph StateGraph for workflow
+- **LangGraph** (built on LangChain) for workflow orchestration:
+  - `StateGraph` for stateful workflow management
+  - Conditional edges for intelligent routing
+  - Error handling and retry nodes
 - TypedDict for type-safe state
-- Conditional edges for routing
-- Error handling nodes
+- LangChain integration for agent coordination
 
 ---
 
@@ -748,11 +768,15 @@ A Dockerfile can be added for containerized deployment.
 - **fastapi** - Modern web framework for building APIs
 - **uvicorn** - ASGI server for FastAPI
 - **openai** - OpenAI API client
-- **langchain** - LLM framework and orchestration
+- **langchain** - Base LLM framework (foundation for all LangChain packages)
 - **langchain-core** - Core LangChain functionality
-- **langchain-community** - Community integrations
+  - Used for: `ChatPromptTemplate` in Market Mapper and Reasoning agents
+- **langchain-community** - Community tools and integrations
+  - Used for: `DuckDuckGoSearchRun` tool in Research Agent
 - **langchain-openai** - OpenAI integration for LangChain
-- **langgraph** - Stateful multi-agent workflows
+  - Used for: `ChatOpenAI` LLM wrapper in Market Mapper and Reasoning agents
+- **langgraph** - Stateful multi-agent workflows (built on LangChain)
+  - Used for: Orchestrator workflow management
 - **httpx** - Async HTTP client for API calls
 - **pydantic** - Data validation and settings
 - **pydantic-settings** - Settings management
@@ -813,7 +837,9 @@ This project is for educational and personal use.
 
 - **Kalshi** - For providing public market data APIs
 - **OpenAI** - For powerful language models
-- **LangChain & LangGraph** - For LLM orchestration framework
+- **LangChain** - For LLM framework and prompt management
+  - Used via `langchain-openai`, `langchain-core`, and `langchain-community`
+- **LangGraph** - For stateful multi-agent orchestration (built on LangChain)
 - **DFlow** - For additional prediction market data
 
 ## 📞 Support
