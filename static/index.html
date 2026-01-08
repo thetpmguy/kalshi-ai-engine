@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalshi Decision Confidence Engine</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Kalshi Decision Confidence Engine</h1>
+            <p class="subtitle">AI-powered probability intelligence from prediction markets</p>
+        </header>
+
+        <main>
+            <!-- Question Input Section -->
+            <section class="question-section">
+                <div class="input-group">
+                    <label for="question-input">Ask a question:</label>
+                    <textarea 
+                        id="question-input" 
+                        placeholder="e.g., Will the Fed cut rates before June?"
+                        rows="3"
+                    ></textarea>
+                    <button id="ask-button" class="primary-button">
+                        <span id="button-text">Ask Question</span>
+                        <span id="button-spinner" class="spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>Your Question</h2>
+                        <p id="result-question" class="question-text"></p>
+                    </div>
+
+                    <div class="probability-display">
+                        <div class="probability-circle">
+                            <div class="probability-value" id="probability-value">0%</div>
+                            <div class="probability-label">Probability</div>
+                        </div>
+                        <div class="confidence-badge" id="confidence-badge">
+                            <span id="confidence-text">Medium</span>
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <h3>Explanation</h3>
+                        <p id="explanation-text" class="explanation-text"></p>
+                    </div>
+
+                    <div class="drivers-section" id="drivers-section">
+                        <h3>Key Drivers</h3>
+                        <div id="drivers-list" class="drivers-list"></div>
+                    </div>
+
+                    <div class="alternatives-section" id="alternatives-section">
+                        <h3>Alternative Scenarios</h3>
+                        <div id="alternatives-list" class="alternatives-list"></div>
+                    </div>
+
+                    <div class="what-would-change-section" id="what-would-change-section">
+                        <h3>What Would Change This?</h3>
+                        <ul id="what-would-change-list" class="change-list"></ul>
+                    </div>
+
+                    <div class="market-evidence-section">
+                        <h3>Market Evidence</h3>
+                        <p id="market-evidence-text" class="market-evidence-text"></p>
+                    </div>
+
+                    <div class="kalshi-link-section" id="kalshi-link-section" style="display: none;">
+                        <a id="kalshi-market-link" href="#" target="_blank" class="kalshi-link-button">
+                            📊 View/Trade on Kalshi
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <h3>❌ Error</h3>
+                    <p id="error-message"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Kalshi markets and OpenAI</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
