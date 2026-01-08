@@ -1,52 +1,434 @@
 # Kalshi AI Decision Confidence Engine
 
-An AI-powered probability intelligence system that transforms prediction market data into decision-ready insights. This application aggregates data from multiple prediction market APIs (Kalshi, DFlow) and uses OpenAI's language models to provide clear, evidence-based probability assessments with explanations.
+An AI-powered probability intelligence system that transforms prediction market data into decision-ready insights. This application aggregates data from multiple prediction market APIs (Kalshi, DFlow) and uses OpenAI's language models to provide clear, evidence-based probability assessments with comprehensive explanations.
 
-## 🎯 What This Does
+## 🎯 What This Application Does
 
-Instead of just showing you market prices, this system:
+Instead of just showing raw market prices, this system provides **AI-augmented probability intelligence** that helps users understand:
 
-- **Maps natural language questions** to relevant Kalshi prediction markets
-- **Analyzes market depth and liquidity** to determine confidence levels
-- **Gathers relevant news and context** about the topic
-- **Synthesizes explanations** of why markets are priced the way they are
-- **Identifies key drivers** and alternative scenarios
-- **Explains what would change** the probability
+- **What the probability means** - Plain English explanations of market probabilities
+- **Why the market is priced this way** - Evidence-based reasoning using external data
+- **What factors are driving the odds** - Key drivers with specific citations
+- **What would change the probability** - Events and data that would move the market
+- **Alternative scenarios** - Other possible outcomes and their likelihoods
 
-**Example:** Ask "Will the Fed cut rates before June?" and get:
-- A probability (e.g., 63%)
-- A confidence level (high/medium/low)
-- A clear explanation of why the market believes this
-- Key factors driving the odds
-- Alternative scenarios and their likelihood
-- What events would change this probability
+### Example Use Cases
 
-## 🏗️ Architecture
+**Election Markets:**
+- "Which party will win the House race for AZ-04?"
+- Gets real-time probability from Kalshi trading
+- Gathers polls, news, expert analysis, historical trends
+- Explains why traders are betting at that probability level
 
-The application uses **LangGraph** for orchestrating multiple AI agents in a stateful workflow:
+**Economic Markets:**
+- "Will the Fed cut rates before June?"
+- Analyzes market depth and liquidity
+- Gathers economic news, expert forecasts, related data
+- Provides comprehensive explanation with evidence
 
+**Sports Markets:**
+- "Will the New York Rangers win today?"
+- Searches for injuries, line movement, schedule, performance stats
+- Combines market probability with real-world context
+- Explains betting trends and key factors
+
+## 💡 How This Helps Kalshi
+
+### 1. **Increases Market Understanding**
+- **Problem:** Most people don't intuitively grasp what a 63% probability means or why prices move
+- **Solution:** AI explains probabilities in plain English with evidence-based reasoning
+- **Impact:** More educated users → more confident traders → increased liquidity
+
+### 2. **Drives Educated Traffic**
+- **Problem:** Kalshi needs users who understand prediction markets
+- **Solution:** This app educates users about market probabilities and reasoning
+- **Impact:** Users learn about prediction markets → become Kalshi users → increased engagement
+
+### 3. **Creates Non-Trader Use Cases**
+- **Problem:** Kalshi is often seen as just a betting platform
+- **Solution:** Positions Kalshi as decision infrastructure, not just trading
+- **Impact:** Attracts researchers, strategists, planners → broader user base
+
+### 4. **Builds Trust in Prediction Markets**
+- **Problem:** People don't trust market prices without understanding
+- **Solution:** Transparent, evidence-based explanations of why markets are priced
+- **Impact:** Increased trust → more participation → healthier markets
+
+### 5. **Enables Partner Program Integration**
+- **Revenue Share:** Can track referrals via Kalshi partner links
+- **Embedded Widgets:** Can be embedded in newsletters, media, dashboards
+- **API Access:** Companies can integrate for strategy, finance, operations
+
+### 6. **Turns Kalshi into Decision Infrastructure**
+- **Vision:** Not just a trading platform, but an operating system for uncertainty
+- **Value:** Kalshi becomes the "truth oracle" for probabilistic decision-making
+- **Differentiation:** Unique positioning in the market
+
+## 🏗️ Architecture & Technology Stack
+
+### Core Technologies
+
+#### **Backend Framework**
+- **FastAPI** - Modern, fast web framework for building APIs
+  - Async/await support for high performance
+  - Automatic API documentation (Swagger/OpenAPI)
+  - Type hints and validation with Pydantic
+
+#### **AI/LLM Framework**
+- **LangChain** - Framework for building LLM applications
+  - Prompt templating and management
+  - Chain composition for complex workflows
+  - Integration with multiple LLM providers
+
+- **LangGraph** - Stateful multi-agent orchestration
+  - **Why LangGraph?** Enables complex, stateful workflows with:
+    - Conditional routing based on state
+    - Error handling and retry logic
+    - Visual workflow representation
+    - Easy extensibility for new agents
+    - State persistence across agent calls
+
+- **OpenAI GPT-4 Turbo** - Language model for reasoning and market mapping
+  - High-quality reasoning capabilities
+  - JSON mode for structured outputs
+  - Fast response times
+
+#### **Data Sources**
+- **Kalshi API** - Primary prediction market data source
+  - Real-time market prices and probabilities
+  - Order book data for liquidity analysis
+  - Market history for trend analysis
+  - Public endpoints (no authentication needed for read-only)
+
+- **DFlow API** - Secondary prediction market source
+  - Additional market coverage
+  - On-chain prediction markets
+  - Events and series data
+
+- **DuckDuckGo Search** - External evidence gathering
+  - News and recent developments
+  - Polls and polling data
+  - Expert analysis and forecasts
+  - Historical trends
+
+#### **Data Processing**
+- **Pydantic** - Data validation and settings management
+  - Type-safe data models
+  - Automatic validation
+  - Settings management with environment variables
+
+- **httpx** - Async HTTP client
+  - Fast, concurrent API calls
+  - Timeout handling
+  - Error recovery
+
+#### **Frontend**
+- **HTML/CSS/JavaScript** - Simple, clean web interface
+  - No framework dependencies
+  - Fast loading
+  - Responsive design
+
+### Architecture Diagram
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    User Question (Natural Language)          │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+                        ▼
+┌─────────────────────────────────────────────────────────────┐
+│              LangGraph Orchestration Layer                  │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │  StateGraph: Maintains state across all agents       │  │
+│  │  - Conditional routing                               │  │
+│  │  - Error handling & retries                          │  │
+│  │  - Parallel execution where possible                 │  │
+│  └──────────────────────────────────────────────────────┘  │
+└───────────────────────┬─────────────────────────────────────┘
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+        ▼               ▼               ▼
+┌───────────────┐ ┌───────────────┐ ┌───────────────┐
+│ Market Mapper │ │ Market Analyzer│ │ Research Agent│
+│    Agent      │ │     Agent      │ │               │
+│               │ │                │ │               │
+│ Uses LLM to   │ │ Extracts real  │ │ Gathers       │
+│ find relevant │ │ probability    │ │ external      │
+│ markets from  │ │ from trading   │ │ evidence:     │
+│ Kalshi/DFlow │ │ data           │ │ - News        │
+│               │ │                │ │ - Polls       │
+│ Searches with │ │ Analyzes:      │ │ - Expert      │
+│ smart queries │ │ - Volume       │ │   analysis    │
+│               │ │ - Spread       │ │ - Historical  │
+│ Returns top   │ │ - Depth        │ │   trends      │
+│ matches       │ │ - Momentum     │ │               │
+└───────┬───────┘ └───────┬───────┘ └───────┬───────┘
+        │                 │                 │
+        └─────────┬───────┴─────────────────┘
+                  │
+                  ▼
+        ┌───────────────────┐
+        │ Reasoning Agent    │
+        │                    │
+        │ Synthesizes:       │
+        │ - Kalshi prob      │
+        │ - General knowledge│
+        │ - External evidence│
+        │                    │
+        │ Returns:           │
+        │ - Explanation      │
+        │ - Key drivers      │
+        │ - Alternatives     │
+        │ - What would change│
+        └─────────┬──────────┘
+                  │
+                  ▼
+        ┌───────────────────┐
+        │  Decision Response │
+        │  - Probability     │
+        │  - Confidence      │
+        │  - Explanation     │
+        │  - Market Evidence │
+        │  - Kalshi Link     │
+        └───────────────────┘
+```
+
+## 🤖 AI Agents Explained
+
+### 1. **Market Mapper Agent** (`market_mapper.py`)
+
+**Purpose:** Maps natural language questions to relevant Kalshi prediction markets
+
+**Why It's Needed:**
+- Users ask questions in natural language ("Will the Fed cut rates?")
+- Kalshi markets have specific tickers and titles
+- Need intelligent matching, not just keyword search
+
+**How It Works:**
+1. Searches Kalshi and DFlow APIs for available markets
+2. Uses LLM (GPT-4) to understand question intent
+3. Matches question to markets considering:
+   - Exact matches (same event, timeframe)
+   - Related markets (broader/narrower scopes)
+   - Alternative phrasings
+4. Returns top matches with relevance scores
+
+**Technologies:**
+- LangChain ChatPromptTemplate for prompt management
+- OpenAI GPT-4 for semantic understanding
+- Market Data Aggregator for multi-source search
+
+**Example:**
+- Question: "Which party will win the House race for AZ-04?"
+- Detects "AZ-04" pattern
+- Searches with query "AZ-04 house"
+- Finds matching election market
+- Returns market with relevance score
+
+---
+
+### 2. **Market Analyzer Agent** (`market_analyzer.py`)
+
+**Purpose:** Extracts real probability from Kalshi trading data and analyzes market quality
+
+**Why It's Needed:**
+- Need actual trading probability, not estimates
+- Market quality affects confidence in the probability
+- Different markets have different reliability
+
+**How It Works:**
+1. Fetches detailed market data from Kalshi API
+2. Extracts YES/NO probabilities from:
+   - Order book (bid/ask midpoint)
+   - Last trade price
+   - Market data fields
+3. Analyzes market metrics:
+   - **Volume (24h):** Trading activity
+   - **Bid-Ask Spread:** Market tightness (tighter = more liquid)
+   - **Order Book Depth:** Liquidity available
+   - **Open Interest:** Active positions
+   - **Price Momentum:** Recent price movement
+4. Calculates confidence level (high/medium/low) based on metrics
+
+**Technologies:**
+- httpx for async API calls
+- Multiple endpoint fallbacks for reliability
+- Probability extraction from multiple sources
+
+**Example:**
+- Market: "AZ-04 House Race"
+- Extracts: 65% YES (Democrat), 35% NO (Republican)
+- Volume: 10,000 contracts
+- Spread: 0.02 (tight)
+- Confidence: High (active, liquid market)
+
+---
+
+### 3. **Research Agent** (`research_agent.py`)
+
+**Purpose:** Gathers comprehensive external evidence to explain market probabilities
+
+**Why It's Needed:**
+- Market probability alone doesn't explain "why"
+- Need context: news, polls, expert opinions, trends
+- Different question types need different evidence
+
+**How It Works:**
+1. Determines question type (election, sports, economics)
+2. Searches multiple sources in parallel:
+   - **News:** Recent developments
+   - **Polls:** Polling data (for elections)
+   - **Expert Analysis:** Forecasts and opinions
+   - **Historical Trends:** Past patterns
+   - **Injuries/Roster:** (for sports)
+   - **Line Movement:** Betting trends (for sports)
+   - **Schedule:** Timing information (for sports)
+   - **Performance:** Statistics (for sports)
+3. Combines all evidence into structured format
+4. Returns comprehensive evidence package
+
+**Technologies:**
+- DuckDuckGo Search for web search
+- Async parallel searches for speed
+- Targeted query building based on question type
+
+**Example for "AZ-04 House Race":**
+- Polls: "AZ-04 congressional district polls 2024"
+- News: "AZ-04 house race news 2024"
+- Expert: "AZ-04 expert analysis forecast"
+- Historical: "AZ-04 historical trends patterns"
+
+---
+
+### 4. **Reasoning Agent** (`reasoning_agent.py`)
+
+**Purpose:** Synthesizes all information into a clear, evidence-based explanation
+
+**Why It's Needed:**
+- Raw data (probability + evidence) needs interpretation
+- Users need plain English explanations
+- Must combine market data with general knowledge
+
+**How It Works:**
+1. Receives:
+   - Real Kalshi probability (YES/NO)
+   - Market metrics (volume, spread, confidence)
+   - Comprehensive external evidence
+2. Uses LLM (GPT-4) to synthesize:
+   - **What probability means:** Plain English explanation
+   - **Why market is priced this way:** Cites specific evidence
+   - **Key drivers:** Factors affecting probability
+   - **Alternatives:** Other possible outcomes
+   - **What would change:** Events that would move probability
+3. Returns structured JSON with explanation and analysis
+
+**Technologies:**
+- LangChain for prompt management
+- OpenAI GPT-4 for reasoning
+- JSON mode for structured outputs
+- Evidence citation requirements
+
+**Example Output:**
+- "The Kalshi market indicates a 65% probability that Democrats will win AZ-04..."
+- "This probability is based on recent polls showing Democrat leads..."
+- "Key factors: Strong Democratic incumbent, favorable district demographics..."
+- "What would change: New polling data, candidate scandals, major endorsements..."
+
+---
+
+### 5. **Orchestrator** (`orchestrator.py`)
+
+**Purpose:** Coordinates all agents using LangGraph stateful workflow
+
+**Why LangGraph?**
+- **Stateful:** Maintains context across all agents
+- **Conditional Routing:** Handles errors and retries automatically
+- **Parallel Execution:** Research can run while analyzing market
+- **Visualization:** Can visualize the workflow
+- **Extensibility:** Easy to add new agents or modify flow
+
+**How It Works:**
+1. **State Definition:** TypedDict with all workflow state
+2. **Graph Building:** Defines nodes (agents) and edges (flow)
+3. **Conditional Edges:** Routes based on state (markets found? analysis successful?)
+4. **Error Handling:** Catches errors and routes to error handlers
+5. **Retry Logic:** Can retry with different markets if one fails
+6. **Response Building:** Combines all agent outputs into final response
+
+**Workflow:**
 ```
 User Question
     ↓
-[LangGraph Workflow]
-    ├─→ Market Mapper Agent (LLM) → Finds relevant Kalshi markets
-    │   ↓ (conditional: markets found?)
-    ├─→ Market Analyzer Agent → Analyzes depth, liquidity, confidence
-    │   ↓ (conditional: analysis successful?)
-    ├─→ Research Agent → Gathers news and context (parallel ready)
-    │   ↓
-    ├─→ Reasoning Agent (LLM) → Synthesizes explanation
-    │   ↓
-    └─→ Build Response → Probability + Explanation + Drivers
+[Map Markets] → Finds relevant markets
+    ↓ (conditional: markets found?)
+[Analyze Market] → Gets real probability
+    ↓ (conditional: analysis successful?)
+[Gather Research] → External evidence (parallel)
+    ↓
+[Synthesize Reasoning] → LLM explanation
+    ↓
+[Build Response] → Final answer with Kalshi link
+    ↓
+Return to User
 ```
 
-### LangGraph Benefits
+**Technologies:**
+- LangGraph StateGraph for workflow
+- TypedDict for type-safe state
+- Conditional edges for routing
+- Error handling nodes
 
-- **Stateful Workflow**: Maintains state across all agents
-- **Conditional Routing**: Automatically handles errors and retries
-- **Observability**: Visualize the workflow graph
-- **Extensibility**: Easy to add new agents or modify flow
-- **Error Recovery**: Built-in retry logic for failed steps
+---
+
+## 🔄 Complete Workflow Example
+
+**User asks:** "Which party will win the House race for AZ-04?"
+
+### Step 1: Market Mapping
+- **Agent:** Market Mapper
+- **Action:** Searches Kalshi for "AZ-04 house" markets
+- **Result:** Finds market "AZ-04-HOUSE-2024" with ticker "AZ04HOUSE24"
+
+### Step 2: Market Analysis
+- **Agent:** Market Analyzer
+- **Action:** Fetches market details, extracts probability from order book
+- **Result:** 65% YES (Democrat), 35% NO (Republican)
+- **Metrics:** Volume: 10K, Spread: 0.02, Confidence: High
+
+### Step 3: Research Gathering (Parallel)
+- **Agent:** Research Agent
+- **Actions:** 
+  - Searches: "AZ 04 congressional district polls 2024"
+  - Searches: "AZ-04 house race news 2024"
+  - Searches: "AZ-04 expert analysis forecast"
+  - Searches: "AZ-04 historical trends"
+- **Result:** Comprehensive evidence package
+
+### Step 4: Reasoning Synthesis
+- **Agent:** Reasoning Agent
+- **Input:** 
+  - Probability: 65% Democrat
+  - Market metrics: High confidence
+  - Evidence: Polls show 58% Democrat, news about strong incumbent, etc.
+- **Action:** LLM synthesizes explanation
+- **Output:** 
+  - "The Kalshi market indicates a 65% probability that Democrats will win..."
+  - "This aligns with recent polls showing 58% support..."
+  - "Key factors: Strong Democratic incumbent, favorable demographics..."
+  - "What would change: New polling data, major endorsements..."
+
+### Step 5: Response Building
+- **Agent:** Orchestrator
+- **Action:** Combines all data into DecisionResponse
+- **Result:** Complete answer with:
+  - Probability: 65%
+  - Confidence: High
+  - Explanation: Full LLM explanation
+  - Market Evidence: All external sources
+  - Kalshi Link: Direct link to market
+
+---
 
 ## 📋 Prerequisites
 
@@ -56,19 +438,19 @@ User Question
 
 ## 🚀 Quick Start
 
-### 1. Clone or Navigate to Project
+### 1. Clone the Repository
 
 ```bash
-cd /Users/rk/kalshi-ai-engine
+git clone https://github.com/thetpmguy/kalshi-ai-engine.git
+cd kalshi-ai-engine
 ```
 
-### 2. Activate Virtual Environment
+### 2. Create Virtual Environment
 
 ```bash
-source venv/bin/activate
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
-
-You should see `(venv)` in your terminal prompt.
 
 ### 3. Install Dependencies
 
@@ -76,66 +458,40 @@ You should see `(venv)` in your terminal prompt.
 pip install -r requirements.txt
 ```
 
-This will install all required packages. It may take 2-5 minutes.
-
 ### 4. Set Up Environment Variables
-
-Create a `.env` file in the project root:
 
 ```bash
 cp .env.example .env
 ```
 
-Then edit `.env` and add your OpenAI API key:
+Edit `.env` and add your OpenAI API key:
 
 ```env
 # OpenAI API (Required)
-OPENAI_API_KEY=your_actual_openai_key_here
+OPENAI_API_KEY=your-openai-api-key-here
 OPENAI_MODEL=gpt-4-turbo-preview
 
 # Kalshi API (Optional - not needed for market data)
-KALSHI_BASE_URL=https://api.elections.kalshi.com/trade-api/v2
+KALSHI_BASE_URL=https://api.cx.kalshi.com/trade-api/v2
 
 # App Configuration
 APP_NAME=Kalshi Decision Confidence Engine
 DEBUG=False
 ```
 
-**Important:** Never commit your `.env` file. It's already in `.gitignore`.
-
-### 5. Verify Installation
-
-Test that everything is installed:
-
-```bash
-python -c "import kalshi; import openai; import langchain; import fastapi; print('✅ All packages installed!')"
-```
-
-### 6. Run the Application
+### 5. Run the Application
 
 ```bash
 python main.py
 ```
 
-You should see:
-```
-INFO:     Uvicorn running on http://0.0.0.0:8000
-INFO:     Application startup complete.
-```
+The server will start on `http://localhost:8000`
 
-### 7. Test the API
+### 6. Access the Application
 
-Open your browser to:
-- **API Documentation:** http://localhost:8000/docs
+- **Web UI:** http://localhost:8000
+- **API Docs:** http://localhost:8000/docs
 - **Health Check:** http://localhost:8000/health
-
-Or test with curl:
-
-```bash
-curl -X POST "http://localhost:8000/ask" \
-  -H "Content-Type: application/json" \
-  -d '{"text": "Will the Fed cut rates before June?"}'
-```
 
 ## 📁 Project Structure
 
@@ -154,24 +510,32 @@ kalshi-ai-engine/
 │   ├── agents/             # AI Agents
 │   │   ├── __init__.py
 │   │   ├── market_mapper.py      # Maps questions to markets
-│   │   ├── market_analyzer.py    # Analyzes market depth/liquidity
-│   │   ├── research_agent.py     # Gathers news and context
+│   │   ├── market_analyzer.py    # Analyzes market & extracts probability
+│   │   ├── research_agent.py     # Gathers external evidence
 │   │   ├── reasoning_agent.py    # Synthesizes explanations
-│   │   └── orchestrator.py       # Coordinates all agents
+│   │   ├── orchestrator.py       # LangGraph workflow coordinator
+│   │   └── graph_utils.py        # Graph visualization utilities
 │   │
 │   ├── api/                # FastAPI Application
 │   │   ├── __init__.py
-│   │   └── app.py          # Main API endpoints
+│   │   └── app.py          # Main API endpoints & UI serving
 │   │
 │   ├── models/             # Data Models
 │   │   ├── __init__.py
-│   │   ├── question.py     # Question and market models
+│   │   ├── question.py     # Question and market match models
 │   │   └── prediction.py   # Response models
 │   │
 │   └── utils/              # Utilities
 │       ├── __init__.py
 │       ├── config.py       # Configuration management
-│       └── kalshi_client.py # Kalshi API client
+│       ├── kalshi_client.py      # Kalshi API client
+│       ├── dflow_client.py        # DFlow API client
+│       └── market_data_aggregator.py  # Multi-source aggregator
+│
+├── static/                 # Frontend Files
+│   ├── index.html          # Main UI
+│   ├── app.js              # Frontend JavaScript
+│   └── style.css           # Styling
 │
 └── tests/                  # Tests (to be implemented)
     └── __init__.py
@@ -186,44 +550,50 @@ Ask a natural language question and get a probability assessment.
 **Request:**
 ```json
 {
-  "text": "Will the Fed cut rates before June?"
+  "text": "Which party will win the House race for AZ-04?"
 }
 ```
 
 **Response:**
 ```json
 {
-  "question": "Will the Fed cut rates before June?",
-  "probability": 0.63,
+  "question": "Which party will win the House race for AZ-04?",
+  "probability": 0.65,
   "confidence": "high",
-  "explanation": "The market currently prices a 63% probability...",
+  "explanation": "The Kalshi market indicates a 65% probability that Democrats will win AZ-04...",
   "key_drivers": [
     {
-      "factor": "Recent inflation data",
+      "factor": "Recent polls showing 58% Democrat support",
       "impact": "positive",
-      "explanation": "Lower inflation increases likelihood of rate cuts"
+      "explanation": "Polls align with market probability"
     }
   ],
-  "market_evidence": "Based on market: FEDRATE-JUN24 (ticker: FEDRATE-JUN24)",
+  "market_evidence": "Based on live Kalshi market: AZ-04 House Race (ticker: AZ04HOUSE24)",
   "alternative_outcomes": [
     {
-      "scenario": "No rate cut",
-      "probability": 0.37,
-      "conditions": ["Inflation remains high", "Strong job market"]
+      "scenario": "Republican wins",
+      "probability": 0.35,
+      "conditions": ["Late polling shifts", "Major endorsements"]
     }
   ],
   "what_would_change": [
-    "Higher than expected inflation data",
-    "Fed chair statements indicating hawkish stance"
+    "New polling data showing Republican gains",
+    "Major candidate endorsements",
+    "Campaign finance disclosures"
   ],
-  "related_markets": ["FEDRATE-SEP24"],
+  "related_markets": ["AZ-05-HOUSE-2024"],
+  "market_ticker": "AZ04HOUSE24",
+  "market_title": "AZ-04 House Race 2024",
+  "kalshi_market_url": "https://kalshi.com/trade/AZ04HOUSE24",
+  "yes_probability": 0.65,
+  "no_probability": 0.35,
   "timestamp": "2024-01-15T10:30:00"
 }
 ```
 
 ### `GET /markets/search`
 
-Search for available Kalshi markets.
+Search for available markets across all sources (Kalshi + DFlow).
 
 **Query Parameters:**
 - `query` (optional): Search term
@@ -231,7 +601,7 @@ Search for available Kalshi markets.
 
 **Example:**
 ```
-GET /markets/search?query=fed&limit=5
+GET /markets/search?query=AZ-04&limit=5
 ```
 
 ### `GET /markets/{ticker}`
@@ -240,19 +610,16 @@ Get detailed information about a specific market.
 
 **Example:**
 ```
-GET /markets/FEDRATE-JUN24
+GET /markets/AZ04HOUSE24
 ```
 
-### `GET /health`
+### `GET /debug/markets`
 
-Health check endpoint.
+Debug endpoint to test market fetching and see what's available.
 
-**Response:**
-```json
-{
-  "status": "healthy",
-  "service": "Kalshi Decision Confidence Engine"
-}
+**Example:**
+```
+GET /debug/markets?limit=10
 ```
 
 ### `GET /graph/visualize`
@@ -267,7 +634,9 @@ Get the LangGraph workflow visualization (Mermaid diagram format).
 }
 ```
 
-You can paste the Mermaid diagram at https://mermaid.live to see a visual representation of the agent workflow.
+### `GET /health`
+
+Health check endpoint.
 
 ## 🧪 Testing
 
@@ -284,9 +653,20 @@ You can paste the Mermaid diagram at https://mermaid.live to see a visual repres
 
 ### Example Questions to Try
 
+**Elections:**
+- "Which party will win the House race for AZ-04?"
+- "Will Democrats win the Senate in 2024?"
+
+**Economics:**
 - "Will the Fed cut rates before June?"
 - "Is there a recession this year?"
 - "Will inflation be above 3% next quarter?"
+
+**Sports:**
+- "Will the New York Rangers win today?"
+- "Will the Yankees make the playoffs?"
+
+**Crypto:**
 - "Is BTC above $100k by year-end actually plausible?"
 
 ## 🔧 Configuration
@@ -297,13 +677,13 @@ All configuration is done through environment variables in `.env`:
 |----------|----------|-------------|---------|
 | `OPENAI_API_KEY` | Yes | Your OpenAI API key | - |
 | `OPENAI_MODEL` | No | OpenAI model to use | `gpt-4-turbo-preview` |
-| `KALSHI_BASE_URL` | No | Kalshi API base URL | `https://api.elections.kalshi.com/trade-api/v2` |
+| `KALSHI_BASE_URL` | No | Kalshi API base URL | `https://api.cx.kalshi.com/trade-api/v2` |
 | `APP_NAME` | No | Application name | `Kalshi Decision Confidence Engine` |
 | `DEBUG` | No | Debug mode | `False` |
 
 ## 🐛 Troubleshooting
 
-### Problem: "ModuleNotFoundError: No module named 'kalshi'"
+### Problem: "ModuleNotFoundError"
 
 **Solution:** Make sure you've activated the virtual environment and installed dependencies:
 ```bash
@@ -319,55 +699,20 @@ cp .env.example .env
 # Then edit .env and add your key
 ```
 
+### Problem: "No markets found"
+
+**Solution:** 
+- Check your internet connection
+- Verify Kalshi API is accessible
+- Check logs for specific error messages
+- Try the `/debug/markets` endpoint to see what's available
+
 ### Problem: "Port 8000 already in use"
 
 **Solution:** Change the port in `main.py`:
 ```python
 uvicorn.run("src.api.app:app", host="0.0.0.0", port=8001)
 ```
-
-### Problem: "No markets found"
-
-**Solution:** 
-- Check your internet connection
-- Verify Kalshi API is accessible: `curl https://api.elections.kalshi.com/trade-api/v2/markets?limit=1`
-- Check logs for specific error messages
-
-### Problem: "LLM response parsing failed"
-
-**Solution:** This is usually a temporary issue. The system will fall back to a basic response. Check logs for details.
-
-## 📊 How It Works
-
-### Step 1: Market Mapping
-The `MarketMapperAgent` uses an LLM to understand your question and find relevant Kalshi markets. It considers:
-- Exact matches (same event, same timeframe)
-- Related markets (broader/narrower scopes)
-- Alternative phrasings
-
-### Step 2: Market Analysis
-The `MarketAnalyzerAgent` examines:
-- **Volume:** Trading activity (higher = more confidence)
-- **Bid-Ask Spread:** Market tightness (tighter = more confidence)
-- **Order Book Depth:** Liquidity (deeper = more confidence)
-
-These metrics determine the confidence level (high/medium/low).
-
-### Step 3: Research Gathering
-The `ResearchAgent` searches for:
-- Recent news about the topic
-- Related events and data
-- Context that might affect the probability
-
-### Step 4: Reasoning Synthesis
-The `ReasoningAgent` uses an LLM to:
-- Explain why the market is priced this way
-- Identify key drivers
-- Suggest alternative scenarios
-- List what would change the probability
-
-### Step 5: Response Assembly
-All information is combined into a structured `DecisionResponse` with probability, confidence, explanation, and analysis.
 
 ## 🚀 Deployment
 
@@ -400,14 +745,16 @@ A Dockerfile can be added for containerized deployment.
 
 ### Core Dependencies
 
-- **fastapi** - Web framework
-- **uvicorn** - ASGI server
+- **fastapi** - Modern web framework for building APIs
+- **uvicorn** - ASGI server for FastAPI
 - **openai** - OpenAI API client
-- **langchain** - LLM framework
+- **langchain** - LLM framework and orchestration
+- **langchain-core** - Core LangChain functionality
+- **langchain-community** - Community integrations
 - **langchain-openai** - OpenAI integration for LangChain
 - **langgraph** - Stateful multi-agent workflows
-- **httpx** - Async HTTP client
-- **pydantic** - Data validation
+- **httpx** - Async HTTP client for API calls
+- **pydantic** - Data validation and settings
 - **pydantic-settings** - Settings management
 - **python-dotenv** - Environment variable loading
 - **typing-extensions** - Extended typing support
@@ -416,7 +763,43 @@ A Dockerfile can be added for containerized deployment.
 
 - **kalshi-python** - Kalshi API client (not needed for public endpoints)
 - **duckduckgo-search** - Web search for research agent
+- **ddgs** - DuckDuckGo search library
 - **pytest** - Testing framework
+
+## 🎯 Key Features
+
+### 1. **Real-Time Probability Extraction**
+- Gets actual trading probabilities from Kalshi markets
+- Extracts from order book, last price, or market data
+- Multiple fallback methods for reliability
+
+### 2. **Multi-Source Market Aggregation**
+- Searches both Kalshi and DFlow APIs
+- Automatic fallback if one source fails
+- Unified interface for all markets
+
+### 3. **Intelligent Market Matching**
+- LLM-powered semantic matching
+- Handles natural language questions
+- Finds relevant markets even with different phrasings
+
+### 4. **Comprehensive Evidence Gathering**
+- News and recent developments
+- Polls and polling data (for elections)
+- Expert analysis and forecasts
+- Historical trends and patterns
+- Sports-specific: injuries, line movement, schedule, performance
+
+### 5. **Evidence-Based Reasoning**
+- LLM synthesizes all information
+- Cites specific evidence from external sources
+- Combines market data with general knowledge
+- Explains why market is priced this way
+
+### 6. **Direct Kalshi Integration**
+- "View/Trade on Kalshi" links
+- Real-time market data
+- Direct connection to Kalshi platform
 
 ## 🤝 Contributing
 
@@ -430,7 +813,8 @@ This project is for educational and personal use.
 
 - **Kalshi** - For providing public market data APIs
 - **OpenAI** - For powerful language models
-- **LangChain** - For LLM orchestration framework
+- **LangChain & LangGraph** - For LLM orchestration framework
+- **DFlow** - For additional prediction market data
 
 ## 📞 Support
 
@@ -440,6 +824,7 @@ If you encounter issues:
 2. Review the logs for error messages
 3. Verify your `.env` file is configured correctly
 4. Ensure all dependencies are installed
+5. Try the `/debug/markets` endpoint to diagnose issues
 
 ## 🎯 Future Enhancements
 
@@ -448,12 +833,14 @@ If you encounter issues:
 - [ ] Add more sophisticated market analysis
 - [ ] Integrate economic calendar APIs
 - [ ] Add historical price analysis
-- [ ] Create a web frontend
+- [ ] Create enhanced web frontend
 - [ ] Add user authentication
 - [ ] Implement WebSocket for real-time updates
 - [ ] Add unit and integration tests
 - [ ] Docker containerization
 - [ ] CI/CD pipeline
+- [ ] Mobile app
+- [ ] Browser extension
 
 ## 📚 Additional Resources
 
@@ -461,8 +848,10 @@ If you encounter issues:
 - [OpenAI API Documentation](https://platform.openai.com/docs)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
 - [LangChain Documentation](https://python.langchain.com/)
+- [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
 
 ---
 
 **Built with ❤️ for making prediction markets more accessible and understandable.**
 
+**Repository:** https://github.com/thetpmguy/kalshi-ai-engine
